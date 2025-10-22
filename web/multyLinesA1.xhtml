@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+
+    <body>
+
+        <ui:composition template="./mainTemplate.xhtml">
+
+            <ui:define name="content">
+                <center>
+                    <h:form>
+                        <p:steps activeIndex="#{controler.step}" styleClass="custom" readonly="false">
+                            <p:menuitem value="Dodaj liniju" url="multyLinesA.xhtml"/>
+                            <p:menuitem value="Dodaj medjustanice" url="multyLinesA1.xhtml"/>
+                            <p:menuitem value="Datum i vreme" url="multyLinesA2.xhtml"/>
+                            <p:menuitem value="Izaberi autobus i vozaca" url="multyLinesA3.xhtml"/>
+                        </p:steps>
+                        <br></br>
+                        <br></br>
+                        <p:panel id="panelA0" style="border: none;">
+                            <p:outputLabel for="substationA1" value="Medjustanica(e)"/>
+                            &nbsp;&nbsp;
+                            <p:inputText id="substationA1" value="       ">
+                                <p:ajax update="panelA1" event="blur"
+                                        listener="#{admincontroler.ren(0)}"/>
+                            </p:inputText>
+                        </p:panel>
+                        <p:panel id="panelA1" style="border: none;">
+                            <p:outputLabel for="substationA2"  rendered="#{admincontroler.lab0}" value="Medjustanica(e)"/>
+                            &nbsp;&nbsp;
+                            <p:inputText id="substationA2" rendered="#{admincontroler.text0}" value="       ">
+                                <p:ajax update="panelA2" event="blur"
+                                        listener="#{admincontroler.ren(1)}"/>
+                            </p:inputText>
+                        </p:panel>
+                        <p:panel id="panelA2" style="border: none;">
+                            <p:outputLabel for="substationA3"  rendered="#{admincontroler.lab1}" value="Medjustanica(e)"/>
+                            &nbsp;&nbsp;
+                            <p:inputText id="substationA3" rendered="#{admincontroler.text1}" value="       ">
+                                <p:ajax update="panelA3" event="blur"
+                                        listener="#{admincontroler.ren(2)}"/>
+                            </p:inputText>
+                        </p:panel> 
+                        <p:panel id="panelA3" style="border: none;">
+                            <p:outputLabel for="substationA4"  rendered="#{admincontroler.lab2}" value="Medjustanica(e)"/>
+                            &nbsp;&nbsp;
+                            <p:inputText id="substationA4" rendered="#{admincontroler.text2}" value="       ">
+                                <p:ajax update="panelA4" event="blur"
+                                        listener="#{admincontroler.ren(3)}"/>
+                            </p:inputText>
+                        </p:panel>
+                        <p:panel id="panelA4" style="border: none;">
+                            <p:outputLabel for="substationA5"  rendered="#{admincontroler.lab3}" value="Medjustanica(e)"/>
+                            &nbsp;&nbsp;
+                            <p:inputText id="substationA5" rendered="#{admincontroler.text3}" value="       ">
+                                <p:ajax update="panelA5" event="blur"
+                                        listener="#{admincontroler.ren(4)}"/>
+                            </p:inputText>
+                        </p:panel>
+                        <p:panel id="panelA5" style="border: none;">
+                            <p:outputLabel for="substationA6"  rendered="#{admincontroler.lab4}" value="Medjustanica(e)"/>
+                            &nbsp;&nbsp;
+                            <p:inputText id="substationA6" rendered="#{admincontroler.text4}" value="       ">
+                                <p:ajax update="panelA6" event="blur"
+                                        listener="#{admincontroler.ren(5)}"/>
+                            </p:inputText>
+                        </p:panel>
+                        <p:panel id="panelA6" style="border: none;">
+                            <p:outputLabel for="substationA7"  rendered="#{admincontroler.lab5}" value="Medjustanica(e)"/>
+                            &nbsp;&nbsp;
+                            <p:inputText id="substationA7" rendered="#{admincontroler.text5}" value="       ">
+                                <p:ajax update="panelA7" event="blur"
+                                        listener="#{admincontroler.ren(6)}"/>
+                            </p:inputText>
+                        </p:panel>
+                        <p:panel id="panelA7" style="border: none;">
+                            <p:outputLabel for="substationA8"  rendered="#{admincontroler.lab6}" value="Medjustanica(e)"/>
+                            &nbsp;&nbsp;
+                            <p:inputText id="substationA8" rendered="#{admincontroler.text6}" value="       ">
+                            </p:inputText>
+                        </p:panel>
+                        <br></br>
+                        <p:commandButton value="Sledeci" update="multyLinesA" validateClient="true" action=" "/>      
+
+                    </h:form>
+                </center>
+            </ui:define>
+
+        </ui:composition>
+
+    </body>
+</html>

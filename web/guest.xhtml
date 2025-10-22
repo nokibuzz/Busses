@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+
+    <body>
+
+        <ui:composition template="./mainTemplate.xhtml">
+
+            <ui:define name="content">
+                <h:form id="searchGuest">
+                    <p:growl showDetail="true"/>  
+                    <p:panelGrid columns="2">
+                        <p:outputLabel for="transName" value="Naziv prevoznika"></p:outputLabel>
+                        <p:inputText id="transName" value="#{guestcontroler.transName}" />
+
+                        <p:outputLabel for="timeFrom" value="Od:"></p:outputLabel>
+                        <p:calendar id="timeFrom" mask="true" pattern="HH:mm" timeOnly="true" value="#{guestcontroler.timeFrom}"
+                                    showOn="button"/>
+                        <p:outputLabel for="timeTo" value="Do:" ></p:outputLabel>
+                        <p:calendar id="timeTo" mask="true" pattern="HH:mm" timeOnly="true"  value="#{guestcontroler.timeTo}"
+                                    showOn="button"/>
+
+                        <p:outputLabel for="startPosition" value="Mesto polazista"/>
+                        <p:inputText id="startPosition" value="#{guestcontroler.startPosition}"/>
+
+                        <p:outputLabel for="endPosition" value="Mesto odredista"/>
+                        <p:inputText id="endPosition" value="#{guestcontroler.endPosition}" required="true"/>
+
+                    </p:panelGrid>
+
+                    <p:commandButton value="Pretraži" update="searchGuest" action="#{guestcontroler.searchGuestMC()}" ></p:commandButton>
+                </h:form>
+                <br/><br/><br/>
+                <h:form id="guestMC">
+                    <p:dataTable id="searchGuestMC" value="#{guestMC}" var="s"  rendered="#{controller.pretragaFestivali.isEmpty() == false}"
+                                 rows="10" paginator="true" paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}" 
+                                 rowsPerPageTemplate="10,20,50">
+                        <f:facet name="header">
+                            Rezultati pretrage
+                        </f:facet>
+                        <p:column headerText="Naziv prevoznika" >
+                            <h:outputText value="#{s.transName}" />
+                        </p:column>
+                        <p:column headerText="Datum polaska">
+                            <h:outputText value="#{s.departureDate}"/>
+                        </p:column>
+                        <p:column headerText="VremePolaska">
+                            <h:outputText value="#{s.departureTime}"/>
+                        </p:column>
+                        <p:column headerText="Medjustanice">
+                            <h:outputText value="#{s.innerStations}"/> <!--Padajuca lista mozda, gde ne moze da se selektuje-->>
+                        </p:column>
+                    </p:dataTable>
+                </h:form>
+            </ui:define>
+
+        </ui:composition>
+
+    </body>
+</html>

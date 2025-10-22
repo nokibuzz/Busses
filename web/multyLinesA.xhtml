@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <body>
+
+        <ui:composition template="./mainTemplate.xhtml">
+
+            <ui:define name="content">
+                <center>
+                    <h:form>
+                        <p:steps activeIndex="#{controler.step}" styleClass="custom" readonly="false">
+                            <p:menuitem value="Dodaj liniju" url="multyLinesA.xhtml"/>
+                            <p:menuitem value="Dodaj medjustanice" url="multyLinesA1.xhtml"/>
+                            <p:menuitem value="Datum i vreme" url="multyLinesA2.xhtml"/>
+                            <p:menuitem value="Izaberi autobus i vozaca" url="multyLinesA3.xhtml"/>
+                        </p:steps>
+                        <br></br>
+                        <br></br>
+                        <h:panelGrid id="multyLinesA" columns="3">
+
+
+                            <p:outputLabel for="startPlaceMLA" value="Polaziste"/>
+                            <p:inputText id="startPlaceMLA" required="true"/>
+                            <p:tooltip for="startPlaceMLA" value="Unesite ime polazne stanice"
+                                       showEffect="clip" hideEffect="explode" position="right"/>
+
+                            <p:outputLabel for="endPlaceMLA" value="Odrediste" />
+                            <p:inputText  id="endPlaceMLA" value=" " required="true"/>
+                            <p:tooltip for="endPlaceMLA" value="Unesite ime krajnje stanice"
+                                       showEffect="clip" hideEffect="explode" position="right"/>
+
+                            <p:outputLabel for="transMLA" value="Prevoznik" />
+                            <p:selectOneMenu  id="transMLA" value=" "  required="true">
+                                <f:selectItems value=" " var="t" itemLabel="#{t.name}" itemValue="#{t.id}"/>
+                            </p:selectOneMenu>
+                            <p:tooltip for="transMLA" value="Izaberite prevoznika"
+                                       showEffect="clip" hideEffect="explode" position="right"/>
+
+                        </h:panelGrid>
+                        <br></br>
+                        <p:commandButton value="Sledeci" update="multyLinesA" validateClient="true" action=" "/>      
+
+                    </h:form>
+                </center>
+            </ui:define>
+
+        </ui:composition>
+
+    </body>
+</html>

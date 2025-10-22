@@ -1,0 +1,221 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <h:head>
+        <h:outputStylesheet name="css/icons.css"/>
+    </h:head>
+
+    <h:body>
+        <ui:composition template="./mainTemplate.xhtml">
+            <ui:define name="content">
+                <p:tabView>
+                    <p:tab title="Prijavljivanje">
+                        <!-- <span style="padding-bottom: 30px; font-family: lucida Grande; font-size: 20pt; position: absolute; left: 250px; color: gray;"> -->
+                        <center>
+                            <p:outputLabel style="padding-bottom: 10px; font-family: lucida Grande; font-size: 20pt; position: inherit; color: gray;">Dobrodošli, molimo prijavite se</p:outputLabel>
+                        </center>
+                        <!-- <div style="position: absolute; left: 270px; top: 100px; border-left: 3px solid gray;
+                         border-right: 3px solid gray; border-bottom: 2px solid gray; border-top: 2px solid gray;"> -->
+                        <h:form id="loginForm">
+                            <p:panelGrid columns="3">
+                                <p:outputLabel>Korisnicko ime</p:outputLabel>
+                                <p:inputText value="#{logIn.username}" id="usernameId" required="true" requiredMessage="Molimo unesite korisnicko ime"/>
+                                <p:message for="usernameId"/>
+
+                                <p:outputLabel>Lozinka</p:outputLabel>
+                                <p:password value="#{logIn.password}" id="passwordId" required="true" requiredMessage="Molimo unesite lozinku"/>
+                                <p:message for="passwordId"/>
+                            </p:panelGrid>
+                            <br/>
+                            <center>
+                                <p:commandButton ajax="false" value="Uloguj se" action="#{logIn.logIn()}" icon="fa fa-spoon"/>
+                            </center>
+                        </h:form>
+                    </p:tab>
+                    <p:tab title="Registracija">
+                        <center>
+                            <h:form id="registrationForm">
+                                <p:growl id="growl" showDetail="true"/>
+                                <p:panelGrid  columns="4" >
+
+                                    <p:outputLabel for="nameR" value="Ime:" ></p:outputLabel>
+                                    <p:inputText id="nameR" value="#{registration.user.name}" style="border-radius: 10em 10em 10em 10em;" required="true" requiredMessage="Ovo polje je obavezno!"/>
+                                    <p:tooltip for="nameR" value="Unesite Vase ime"
+                                               showEffect="clip" hideEffect="explode" position="left"/>
+                                    <p:message for="nameR"/>
+
+                                    <p:outputLabel for="surnameR" value="Prezime:"></p:outputLabel>
+                                    <p:inputText id="surnameR" value="#{registration.user.surname}" style="border-radius: 10em 10em 10em 10em;" required="true" requiredMessage="Ovo polje je obavezno!"/>
+                                    <p:tooltip for="surnameR" value="Unesite Vase prezime"
+                                               showEffect="clip" hideEffect="explode" position="left"/>
+                                    <p:message for="surnameR"/>
+
+                                    <p:outputLabel for="usernameR" value="Korisničko ime:"></p:outputLabel>
+                                    <p:inputText id="usernameR" value="#{registration.user.username}" style="border-radius: 10em 10em 10em 10em;" required="true" requiredMessage="Ovo polje je obavezno!"/>
+                                    <p:tooltip for="usernameR" value="Izaberite korisnicko ime"
+                                               showEffect="clip" hideEffect="explode" position="left"/>
+                                    <p:message for="usernameR"/>
+
+                                    <p:outputLabel for="passwordR" value="Lozinka:"></p:outputLabel>
+                                    <p:password id="passwordR" value="#{registration.firstPassword}" style="border-radius: 10em 10em 10em 10em;"  required="true" redisplay="true" requiredMessage="Ovo polje je obavezno!">
+                                        <!--<f:validateRegex pattern="/^([a-z]|[A-Z]){1}(?=.*\d)(?=.{3,}[a-z])(?=.*[A-Z])(?=.*\W)[0-9a-zA-Z\W]{7,11}$/"/>-->
+                                    </p:password>
+                                    <p:tooltip for="passwordR" value="Potrebno je da lozinka ima bar 3 mala slova, 1 veliko, 1 broj, 1 slecijalan znak i da pocinje slovom"
+                                               showEffect="clip" hideEffect="explode" position="right"/>
+                                    <p:message for="passwordR"/>
+
+                                    <p:outputLabel for="passwordAgainR" value="Potvrda lozinke:"></p:outputLabel>
+                                    <p:password id="passwordAgainR" value="#{registration.passwordConfirmed}" style="border-radius: 10em 10em 10em 10em;" required="true"  redisplay="true" requiredMessage="Ovo polje je obavezno!"/>
+                                    <p:tooltip for="passwordAgainR" value="Unesite lozinku ponovo"
+                                               showEffect="clip" hideEffect="explode" position="left"/>
+                                    <p:message for="passwordAgainR"/>
+
+                                    <p:outputLabel for="cityR" value="Grad:"></p:outputLabel>
+                                    <p:inputText id="cityR" value="#{registration.user.city}" style="border-radius: 10em 10em 10em 10em;"  required="true" requiredMessage="Ovo polje je obavezno!"/>
+                                    <p:tooltip for="cityR" value="Unesite grad stanovanja"
+                                               showEffect="clip" hideEffect="explode" position="left"/>
+                                    <p:message for="cityR"/>
+
+                                    <p:outputLabel for="districtR" value="Opstina:"></p:outputLabel>
+                                    <p:inputText id="districtR" value="#{registration.user.district}" style="border-radius: 10em 10em 10em 10em;"  required="true" requiredMessage="Ovo polje je obavezno!"/>
+                                    <p:tooltip for="districtR" value="Unesite opstinu stanovanja"
+                                               showEffect="clip" hideEffect="explode" position="left"/>
+                                    <p:message for="districtR"/>
+
+                                    <p:outputLabel for="addressR" value="Adresa:"></p:outputLabel>
+                                    <p:inputText id="addressR" value="#{registration.user.address}" style="border-radius: 10em 10em 10em 10em;" required="true" requiredMessage="Ovo polje je obavezno!"/>
+                                    <p:tooltip for="addressR" value="Unesite adresu stanovanja"
+                                               showEffect="clip" hideEffect="explode" position="left"/>
+                                    <p:message for="addressR"/>
+
+                                    <p:outputLabel for="birthdayR" value="Datum rodjenda:"></p:outputLabel>
+                                    <p:calendar id="birthdayR" value="#{registration.birthday}" mask="true" style="border-radius: 10em 10em 10em 10em;" pattern="dd.mm.yyyy" required="true" requiredMessage="Ovo polje je obavezno!"
+                                                showOn="button" locale="en" label="#{ui['calendar.start']}" >
+                                        <p:ajax event="dateSelect" update="birthdayR" />
+                                    </p:calendar>
+                                    <p:tooltip for="birthdayR" value="Unesite datum rodjenja"
+                                               showEffect="clip" hideEffect="explode" position="left"/>
+                                    <p:message for="birthdayR"/> 
+
+                                    <p:outputLabel for="phoneR" value="Kontakt telefon:"></p:outputLabel>
+                                    <p:inputMask id="phoneR" value="#{registration.user.phone}" mask="(999) 99/99/999" style="border-radius: 10em 10em 10em 10em;"  required="true" requiredMessage="Ovo polje je obavezno!"/>
+                                    <p:tooltip for="phoneR" value="Unesite Vas broj telefona"
+                                               showEffect="clip" hideEffect="explode" position="left"/>
+                                    <p:message for="phoneR"/>
+
+                                    <p:outputLabel value="Kategorija zaposlenja:"></p:outputLabel>
+                                    <p:selectOneMenu id="categoryR" value="#{registration.user.wc}" required="true" requiredMessage="Ovo polje je obavezno!">
+                                        <f:selectItem itemLabel="Nezaposlen" itemValue="Nezaposlen"/>
+                                        <f:selectItem itemLabel="Zaposlen" itemValue="Zaposlen" />
+                                        <f:selectItem itemLabel="Student" itemValue="Student" />
+                                        <f:selectItem itemLabel="Lice sa invaliditetom" itemValue="Lice sa invaliditetom" />
+                                        <f:selectItem itemLabel="Prenzioner" itemValue="Prenzioner" />
+                                    </p:selectOneMenu>
+                                    <p:tooltip for="categoryR" value="Izaberite svoj status"
+                                               showEffect="clip" hideEffect="explode" position="left"/>
+                                    <p:message for="categoryR"/>
+
+                                    <p:outputLabel for="emailR" value="Email:"></p:outputLabel>
+                                    <p:inputText id="emailR" value="#{registration.user.email}" style="border-radius: 10em 10em 10em 10em;" required="false"/>
+                                    <p:tooltip for="emailR" value="Unesite Vas email *opciono*"
+                                               showEffect="clip" hideEffect="explode" position="left"/>
+                                    <p:message for="emailR"/>
+
+                                </p:panelGrid>
+                                <br/>
+                                <p:commandButton action="#{registration.sendRegistration()}" update="registrationForm" value="Registruj se" />
+                            </h:form>
+                        </center>
+                    </p:tab>
+                    <p:tab title="Gost">
+                        <h:form id="searchGuest">
+                            <p:growl showDetail="true"/>  
+                            <p:panelGrid columns="2">
+                                <p:outputLabel for="transName" value="Naziv prevoznika"></p:outputLabel>
+                                <p:inputText id="transName" value="#{guestcontroler.transName}" />
+
+                                <p:outputLabel for="startDate" value="Datum polaska"/>
+                                <p:calendar id="startDate" mask="true" pattern="dd.MM.yyyy" value="#{guestcontroler.startDate}"
+                                            showOn="button" locale="en" label="#{ui['calendar.start']}">
+                                </p:calendar>
+
+                                <p:outputLabel for="timeFrom" value="Od:"></p:outputLabel>
+                                <p:calendar id="timeFrom" mask="true" pattern="HH:mm" timeOnly="true" value="#{guestcontroler.timeFrom}"/>
+
+                                <p:outputLabel for="timeTo" value="Do:" ></p:outputLabel>
+                                <p:calendar id="timeTo" mask="true" pattern="HH:mm" timeOnly="true"  value="#{guestcontroler.timeTo}"/>
+
+                                <p:outputLabel for="startPosition" value="Mesto polazista"/>
+                                <p:inputText id="startPosition" value="#{guestcontroler.startPosition}"/>
+
+                                <p:outputLabel for="endPosition" value="Mesto odredista"/>
+                                <p:inputText id="endPosition" value="#{guestcontroler.endPosition}"/>
+
+                            </p:panelGrid>
+
+                            <p:commandButton value="Pretraži" update="searchGuest" action="#{guestcontroler.searchTheLines()}" />
+                        </h:form>
+                        <br/><br/><br/>
+                        <h:form id="guestMC" rendered="#{guestcontroler.filterBool}">
+                            <p:dataTable var="s" value="#{guestcontroler.multy}" rows="5"
+                                         paginator="true"
+                                         paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                         rowsPerPageTemplate="3,5,10">
+                                <f:facet name="header">
+                                    Rezultati pretrage
+                                </f:facet>
+                                <p:column headerText="Naziv prevoznika" >
+                                    <h:outputText value="#{s.trans.name}" />
+                                </p:column>
+                                <p:column headerText="Datum polaska">
+                                    <h:outputText value="#{s.date}">
+                                        <f:convertDateTime pattern="dd.MM.yyyy"/>
+                                    </h:outputText>
+                                </p:column>
+                                <p:column headerText="VremePolaska">
+                                    <h:outputText value="#{s.timeFrom}">
+                                        <f:convertDateTime pattern="HH:mm"/>
+                                    </h:outputText>
+                                </p:column>
+                            </p:dataTable>
+                            <br/><br/><br/><br/><br/><br/><br/><br/><br/>
+                        </h:form>
+                    </p:tab>
+
+                    <p:tab title="Admin">
+                        <h:form>
+                            <p:sidebar widgetVar="sidebar1" baseZIndex="10000">
+                                <h1 style="font-weight:normal">Left Sidebar</h1>
+                                <p:commandButton  action="#{admincontroler.cityLines()}" value="Gradske linije" oncomplete="PF('sidebar1').hide()" style="width: 300px; height:50px; text-align: center">
+                                </p:commandButton>
+                                <p:commandButton value="Medjugradske linije" oncomplete="PF('sidebar1').hide()" style="width: 300px; height:50px; text-align: center"/>
+                                <p:commandButton value="Zahtevi za registraciju" oncomplete="PF('sidebar1').hide()" style="width: 300px; height:50px; text-align: center"/>
+                                <p:commandButton value="Rezervacija karata" oncomplete="PF('sidebar1').hide()" style="width: 300px; height:50px; text-align: center"/>
+                                <p:commandButton value="Mesecne karte" oncomplete="PF('sidebar1').hide()" style="width: 300px; height:50px; text-align: center"/>
+                                <p:commandButton value="Godisnje karte" oncomplete="PF('sidebar1').hide()" style="width: 300px; height:50px; text-align: center"/>    
+                                <p:commandButton value="Nazad" oncomplete="PF('sidebar1').hide()" style="width: 300px; height:50px; text-align: center"/>
+                            </p:sidebar>
+                            <p:commandButton oncomplete="PF('sidebar1').show()" /> <!-- dodati ikonicu ovde -->
+                            <br/>
+                        </h:form>
+                    </p:tab>
+                </p:tabView>
+
+
+
+            </ui:define> 
+
+            <ui:define name="footer">
+                <p:outputLabel value="Kurac"/>
+            </ui:define>
+
+        </ui:composition> 
+
+    </h:body>
+</html>
+
+

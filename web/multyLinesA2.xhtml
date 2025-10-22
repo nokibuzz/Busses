@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <body>
+
+        <ui:composition template="./mainTemplate.xhtml">
+
+            <ui:define name="content">
+                <center>
+                    <h:form>
+                        <p:steps activeIndex="#{controler.step}" styleClass="custom" readonly="false">
+                            <p:menuitem value="Dodaj liniju" url="multyLinesA.xhtml"/>
+                            <p:menuitem value="Dodaj medjustanice" url="multyLinesA1.xhtml"/>
+                            <p:menuitem value="Datum i vreme" url="multyLinesA2.xhtml"/>
+                            <p:menuitem value="Izaberi autobus i vozaca" url="multyLinesA3.xhtml"/>
+                        </p:steps>
+                        <br></br>
+                        <br></br>
+                        <h:panelGrid id="multyLinesA" columns="3">
+                            <p:outputLabel for="startDateMLA" value="Datum polaska" />
+                            <p:calendar id="startDateMLA" mask="true" pattern="dd.MM.yyyy" value=" "
+                                        showOn="button" locale="en" label="#{ui['calendar.start']}">
+                            </p:calendar>
+                            <p:tooltip for="startDateMLA" value="Unesite datum polaska"
+                                       showEffect="clip" hideEffect="explode" position="right"/>
+
+                            <p:outputLabel for="startTimeMLA" value="Vreme polaska" />
+                            <p:calendar id="startTimeMLA" mask="true" pattern="HH:mm" timeOnly="true" value=" "/>
+                            <p:tooltip for="startTimeMLA" value="Unesite vreme polaska"
+                                       showEffect="clip" hideEffect="explode" position="right"/>
+
+                            <p:outputLabel for="endDateMLA" value="Datum dolaska" />
+                            <p:calendar id="endDateMLA" mask="true" pattern="dd.MM.yyyy" value=" "
+                                        showOn="button" locale="en" label="#{ui['calendar.start']}">
+                            </p:calendar>
+                            <p:tooltip for="endDateMLA" value="Unesite datum dolaska"
+                                       showEffect="clip" hideEffect="explode" position="right"/>
+
+                            <p:outputLabel for="endTimeMLA" value="Vreme dolaska" />
+                            <p:calendar id="endTimeMLA" mask="true" pattern="HH:mm" timeOnly="true" value=" "/>
+                            <p:tooltip for="endTimeMLA" value="Unesite vreme dolaska"
+                                       showEffect="clip" hideEffect="explode" position="right"/>
+                        </h:panelGrid>
+                        <br></br>
+                        <p:commandButton value="Sledeci" update="multyLinesA" validateClient="true" action=" "/>      
+                    </h:form>
+                </center>
+            </ui:define>
+
+        </ui:composition>
+
+    </body>
+</html>

@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+
+    <body>
+
+        <ui:composition template="./mainTemplate.xhtml">
+
+            <ui:define name="content">
+                <center>
+                    <h:form id="busForm">
+                        <p:growl showDetail="true"/>
+                        <p:panelGrid columns="3">
+                            <p:outputLabel for="markBA" value="Marka"/>
+                            <p:inputText id="markBA" value="#{admincontroler.bus.mark}" style="border-radius: 3em 3em 3em 3em;" required="true"/>
+                            <p:tooltip for="markBA" value="Mercedes, BMW, Opel,..."
+                                       showEffect="clip" hideEffect="explode" position="right"/>
+                            <p:outputLabel for="modelBA" value="Model"/>
+                            <p:inputText id="modelBA" value="#{admincontroler.bus.model}" style="border-radius: 3em 3em 3em 3em;" required="true"/>
+                            <p:tooltip for="modelBA" value="Zavisno od marke unesite zeljeni model autobusa"
+                                       showEffect="clip" hideEffect="explode" position="right"/>
+                            <p:outputLabel for="numSitsBA" value="Broj raspolozivih sedista"/>
+                            <p:inputText id="numSitsBA" value="#{admincontroler.bus.numSits}" style="border-radius: 3em 3em 3em 3em;" required="true"/>
+                            <p:tooltip for="numSitsBA" value="Kapacitet autobusa"
+                                       showEffect="clip" hideEffect="explode" position="right"/>
+                            <p:outputLabel for="pic1BA" value="Slika 1"/>
+                            <p:inputText id="pic1BA" value="#{admincontroler.bus.pic1}" style="border-radius: 3em 3em 3em 3em;"/>
+                            <p:tooltip for="pic1BA" value="Ovo polje je opciono"
+                                       showEffect="clip" hideEffect="explode" position="right"/>
+                            <p:outputLabel for="pic2BA" value="Slika 2"/>
+                            <p:inputText id="pic2BA" value="#{admincontroler.bus.pic2}" style="border-radius: 3em 3em 3em 3em;"/>
+                            <p:tooltip for="pic2BA" value="Ovo polje je opciono"
+                                       showEffect="clip" hideEffect="explode" position="right"/>
+                            <p:outputLabel for="pic3BA" value="Slika 3"/>
+                            <p:inputText id="pic3BA" value="#{admincontroler.bus.pic3}" style="border-radius: 3em 3em 3em 3em;"/>
+                            <p:tooltip for="pic3BA" value="Ovo polje je opciono"
+                                       showEffect="clip" hideEffect="explode" position="right"/>
+                            <p:outputLabel for="pic4BA" value="Slika 4"/>
+                            <p:inputText id="pic4BA" value="#{admincontroler.bus.pic4}" style="border-radius: 3em 3em 3em 3em;"/>
+                            <p:tooltip for="pic4BA" value="Ovo polje je opciono"
+                                       showEffect="clip" hideEffect="explode" position="right"/>
+                            <p:outputLabel for="pic5BA" value="Slika 5"/>
+                            <p:inputText id="pic5BA" value="#{admincontroler.bus.pic5}" style="border-radius: 3em 3em 3em 3em;"/>
+                            <p:tooltip for="pic5BA" value="Ovo polje je opciono"
+                                       showEffect="clip" hideEffect="explode" position="right"/>
+                        </p:panelGrid>
+                        <br/>
+                        <p:commandButton action="#{admincontroler.addBus()}" update="busForm" value="Dodaj autobus" />
+                    </h:form>
+                </center>
+            </ui:define>
+
+        </ui:composition>
+
+    </body>
+</html>

@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8' ?> 
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <p:panel>
+        <h:head>
+            <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+            <h:outputStylesheet name="resources/css/default.css"/>
+            <h:outputStylesheet name="resources/css/cssLayout.css"/>
+            <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous"></link>
+            <meta charset="utf-8"></meta>
+            <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"></meta>
+            <title>Facelets Template</title>
+        </h:head>
+
+        <h:body>
+            <center>
+                <div id="top">
+                    <ui:insert name="top">
+                        <!--  <h:form>
+                              <p:growl id="changePage" life="2000" />
+  
+                              <p:commandButton value="Logovanje" id="logInIcon" action="#{indexchanger.login()}" icon="icons/login">
+                                  <f:ajax event="click" render="loginForm"/>
+                              </p:commandButton>
+                              <p:commandButton value="Registracija" id="regIcon" action="#{indexchanger.reg()}" icon="icons/registration">
+                                  <f:ajax event="click" render="registrationForm"/>
+                              </p:commandButton>
+                              <p:commandButton value="Gost" id="guestIcon" action="#{indexchanger.guest()}" icon="icons/guest">
+                                  <f:ajax event="click" render="guestForm"/>
+                              </p:commandButton>
+  
+                          </h:form> -->
+                    </ui:insert>
+                </div>
+            </center>
+            <div id="left">
+                <ui:insert name="left"></ui:insert>
+            </div>
+            <center>
+                <div id="content" class="left_content">
+                    <ui:insert name="content">Content</ui:insert>
+                </div>
+            </center>
+            <div id="bottom">
+                <ui:insert name="bottom"></ui:insert>
+            </div>
+
+        </h:body>
+    </p:panel>
+</html>

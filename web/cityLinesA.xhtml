@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+
+    <body>
+
+        <ui:composition template="./mainTemplate.xhtml">
+
+            <ui:define name="content">
+                <p:tabView>
+                    <p:tab title="Dodaj novu liniju">
+                        <h:form>
+                            <p:panel id="addLineA">
+                                <p:panel style="width: 500px; border: none; position: relative; left:-300px;">
+                                    <p:outputLabel for="numLA" value="Broj linije"/>
+                                    &nbsp;&nbsp;
+                                    <p:inputText id="numLA" value="      " required="true" requiredMessage="Ovo polje je obavezno!"/>
+                                </p:panel>
+                                <p:panel style="width: 500px; border: none; position: relative; left:-300px;">
+                                    <p:outputLabel for="departureLA" value="Polaziste"/>
+                                    &nbsp;&nbsp;
+                                    <p:inputText id="departureLA" value="       " required="true" requiredMessage="Ovo polje je obavezno!"/>
+                                </p:panel>
+                                <p:panel style="width: 500px; border: none; position: relative; left:-300px;">
+                                    <p:outputLabel for="destinationLA" value="Odrediste"/>
+                                    &nbsp;&nbsp;
+                                    <p:inputText id="destinationLA" value="       " required="true" requiredMessage="Ovo polje je obavezno!"/>
+                                </p:panel>
+                                <p:panel style="width: 500px; border: none; position: relative; left:-300px;">
+                                    <p:outputLabel value="Red voznje" style="vertical-align: top"/>
+                                    &nbsp;&nbsp;
+                                    <p:inputTextarea value="      " required="true" requiredMessage="Ovo polje je obavezno!"/>
+                                </p:panel>
+                                <p:panel id="panel0" style="width: 500px; border: none; position : relative; left:300px; top:-310px;">
+                                    <p:outputLabel for="substationLA1" value="Medjustanica(e)"/>
+                                    &nbsp;&nbsp;
+                                    <p:inputText id="substationLA1" value="       ">
+                                        <p:ajax update="panel1" event="blur"
+                                                listener="#{admincontroler.ren(0)}"/>
+                                    </p:inputText>
+                                </p:panel>
+                                <p:panel id="panel1" style="width: 500px; border: none; position : relative; left:300px; top:-310px;">
+                                    <p:outputLabel for="substationLA2"  rendered="#{admincontroler.lab0}" value="Medjustanica(e)"/>
+                                    &nbsp;&nbsp;
+                                    <p:inputText id="substationLA2" rendered="#{admincontroler.text0}" value="       ">
+                                        <p:ajax update="panel2" event="blur"
+                                                listener="#{admincontroler.ren(1)}"/>
+                                    </p:inputText>
+                                </p:panel>
+                                <p:panel id="panel2" style="width: 500px; border: none; position : relative; left:300px; top:-310px;">
+                                    <p:outputLabel for="substationLA3"  rendered="#{admincontroler.lab1}" value="Medjustanica(e)"/>
+                                    &nbsp;&nbsp;
+                                    <p:inputText id="substationLA3" rendered="#{admincontroler.text1}" value="       ">
+                                        <p:ajax update="panel3" event="blur"
+                                                listener="#{admincontroler.ren(2)}"/>
+                                    </p:inputText>
+                                </p:panel> 
+                                <p:panel id="panel3" style="width: 500px; border: none; position : relative; left:300px; top:-310px;">
+                                    <p:outputLabel for="substationLA4"  rendered="#{admincontroler.lab2}" value="Medjustanica(e)"/>
+                                    &nbsp;&nbsp;
+                                    <p:inputText id="substationLA4" rendered="#{admincontroler.text2}" value="       ">
+                                        <p:ajax update="panel4" event="blur"
+                                                listener="#{admincontroler.ren(3)}"/>
+                                    </p:inputText>
+                                </p:panel>
+                                <p:panel id="panel4" style="width: 500px; border: none; position : relative; left:300px; top:-310px;">
+                                    <p:outputLabel for="substationLA5"  rendered="#{admincontroler.lab3}" value="Medjustanica(e)"/>
+                                    &nbsp;&nbsp;
+                                    <p:inputText id="substationLA5" rendered="#{admincontroler.text3}" value="       ">
+                                        <p:ajax update="panel5" event="blur"
+                                                listener="#{admincontroler.ren(4)}"/>
+                                    </p:inputText>
+                                </p:panel>
+                                <p:panel id="panel5" style="width: 500px; border: none; position : relative; left:300px; top:-310px;">
+                                    <p:outputLabel for="substationLA6"  rendered="#{admincontroler.lab4}" value="Medjustanica(e)"/>
+                                    &nbsp;&nbsp;
+                                    <p:inputText id="substationLA6" rendered="#{admincontroler.text4}" value="       ">
+                                        <p:ajax update="panel6" event="blur"
+                                                listener="#{admincontroler.ren(5)}"/>
+                                    </p:inputText>
+                                </p:panel>
+                                <p:panel id="panel6" style="width: 500px; border: none; position : relative; left:300px; top:-310px;">
+                                    <p:outputLabel for="substationLA7"  rendered="#{admincontroler.lab5}" value="Medjustanica(e)"/>
+                                    &nbsp;&nbsp;
+                                    <p:inputText id="substationLA7" rendered="#{admincontroler.text5}" value="       ">
+                                        <p:ajax update="panel7" event="blur"
+                                                listener="#{admincontroler.ren(6)}"/>
+                                    </p:inputText>
+                                </p:panel>
+                                <p:panel id="panel7" style="width: 500px; border: none; position : relative; left:300px; top:-310px;">
+                                    <p:outputLabel for="substationLA8"  rendered="#{admincontroler.lab6}" value="Medjustanica(e)"/>
+                                    &nbsp;&nbsp;
+                                    <p:inputText id="substationLA8" rendered="#{admincontroler.text6}" value="       ">
+                                    </p:inputText>
+                                </p:panel>
+                            </p:panel>
+                            <p:commandButton value="Dodaj liniju" action="#{admincontroler.addLine()}" update="addLineA" style="position: relative; top:-400px; left: -280px; width: 400px; height: 50px;"/>
+                        </h:form>
+                    </p:tab>
+                    <p:tab title="Dodaj vozaca">
+                        <center>
+                            <h:form id="driverForm">
+                                <p:growl showDetail="true"/>
+                                <p:panelGrid columns="2">
+                                    <p:outputLabel for="nameDA" value="Ime"/>
+                                    <p:inputText id="nameDA" value="#{admincontroler.driver.name}" style="border-radius: 3em 3em 3em 3em;" required="true" requiredMessage="Ovo polje je obavezno!"/>
+                                    <p:outputLabel for="surnameDA" value="Prezime"/>
+                                    <p:inputText id="surnameDA" value="#{admincontroler.driver.surname}" style="border-radius: 3em 3em 3em 3em;" required="true" requiredMessage="Ovo polje je obavezno!"/>
+                                    <p:outputLabel for="birthDA" value="Datum rodjenja"/>
+                                    <p:calendar id="birthDA" value="#{admincontroler.birthday}" mask="true" style="border-radius: 3em 3em 3em 3em;" pattern="dd.mm.yyyy" required="true" requiredMessage="Ovo polje je obavezno!"
+                                                showOn="button" locale="en" label="#{ui['calendar.start']}" >
+                                        <p:ajax event="dateSelect" update="birthDA" />
+                                    </p:calendar>
+                                    <p:outputLabel for="startYearDA" value="Godina pocetka"/>
+                                    <p:inputMask id="startYearDA" mask="9999" value="#{admincontroler.driver.yearBeginning}" style="border-radius: 3em 3em 3em 3em;" required="true" requiredMessage="Ovo polje je obavezno!"/>
+                                </p:panelGrid>
+                                <br/>
+                                <p:commandButton action="#{admincontroler.addDriver()}" update="driverForm" value="Dodaj vozaca" />
+                            </h:form>
+                        </center>
+                    </p:tab>
+                    <p:tab title="Otkazi liniju">
+                        <center>
+                            <p:panelGrid columns="2">
+
+                            </p:panelGrid>
+                        </center>
+                    </p:tab>
+                </p:tabView>
+            </ui:define>
+
+        </ui:composition>
+
+    </body>
+</html>

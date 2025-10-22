@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <body>
+
+        <ui:composition template="./mainTemplate.xhtml">
+
+            <ui:define name="content">
+                <center>
+                    <h:form id="registrationForm">
+                        <p:growl id="growl" showDetail="true" sticky="true"/>  
+                        <p:panelGrid  columns="3" >
+
+                            <p:outputLabel for="nameR" value="Ime:" ></p:outputLabel>
+                            <p:inputText id="nameR" style="border-radius: 10em 10em 10em 10em;" value="#{logIn.nameR}" required="true" requiredMessage="Ovo polje je obavezno!"/>
+                            <p:message for="nameR"/>
+
+                            <p:outputLabel for="surnameR" value="Prezime:"></p:outputLabel>
+                            <p:inputText id="surnameR" style="border-radius: 10em 10em 10em 10em;" value="#{logIn.surnameR}" required="true" requiredMessage="Ovo polje je obavezno!"/>
+                            <p:message for="surnameR"/>
+
+                            <p:outputLabel for="usernameR" value="Korisničko ime:"></p:outputLabel>
+                            <p:inputText id="usernameR" style="border-radius: 10em 10em 10em 10em;" value="#{logIn.usernameR}" required="true" requiredMessage="Ovo polje je obavezno!"/>
+                            <p:message for="usernameR"/>
+
+                            <p:outputLabel for="passwordR" value="Lozinka:"></p:outputLabel>
+                            <p:password id="passwordR" placeholder="abcdeF1@" style="border-radius: 10em 10em 10em 10em;" value="#{logIn.passwordR}" required="true" redisplay="true" requiredMessage="Ovo polje je obavezno!">
+                                <f:validateRegex pattern="/^([a-z]|[A-Z]){1}(?=.*\d)(?=.{3,}[a-z])(?=.*[A-Z])(?=.*\W)[0-9a-zA-Z\W]{7,11}$/"/>
+                            </p:password>
+                            <p:message for="passwordR"/>
+
+                            <p:outputLabel for="passwordAgainR" value="Potvrda lozinke:"></p:outputLabel>
+                            <p:password id="passwordAgainR" style="border-radius: 10em 10em 10em 10em;" required="true" value="#{logIn.passwordAgainR}" redisplay="true" requiredMessage="Ovo polje je obavezno!"/>
+                            <p:message for="passwordAgainR"/>
+
+                            <p:outputLabel for="cityR" value="Grad:"></p:outputLabel>
+                            <p:inputText id="cityR" style="border-radius: 10em 10em 10em 10em;" value="#{logIn.cityR}" required="true" requiredMessage="Ovo polje je obavezno!"/>
+                            <p:message for="cityR"/>
+
+                            <p:outputLabel for="districtR" value="Opstina:"></p:outputLabel>
+                            <p:inputText id="districtR" style="border-radius: 10em 10em 10em 10em;" value="#{logIn.districtR}" required="true" requiredMessage="Ovo polje je obavezno!"/>
+                            <p:message for="districtR"/>
+
+                            <p:outputLabel for="addressR" value="Adresa:"></p:outputLabel>
+                            <p:inputText id="addressR" style="border-radius: 10em 10em 10em 10em;" value="#{logIn.addressR}" required="true" requiredMessage="Ovo polje je obavezno!"/>
+                            <p:message for="addressR"/>
+
+                            <p:outputLabel for="birthdayR" value="Datum rodjenda:"></p:outputLabel>
+                            <p:inputText id="birthdayR" placeholder="dd.mm.yyyy" style="border-radius: 10em 10em 10em 10em;" value="#{logIn.birthdayR}" required="true" requiredMessage="Ovo polje je obavezno!">
+                                <f:convertDateTime pattern = "dd.mm.yyyy"/>
+                            </p:inputText>
+                            <p:message for="birthdayR"/> 
+
+                            <p:outputLabel for="phoneR" value="Kontakt telefon:"></p:outputLabel>
+                            <p:inputText id="phoneR" style="border-radius: 10em 10em 10em 10em;" value="#{logIn.phoneR}" required="true" requiredMessage="Ovo polje je obavezno!"/>
+                            <p:message for="phoneR"/>
+
+                            <p:outputLabel value="Kategorija zaposlenja:"></p:outputLabel>
+                            <p:selectOneMenu id="categoryR" value="#{logIn.categoryR}" required="true" requiredMessage="Ovo polje je obavezno!">
+                                <f:selectItem itemLabel="Nezaposlen" itemValue="Nezaposlen"/>
+                                <f:selectItem itemLabel="Zaposlen" itemValue="Zaposlen" />
+                                <f:selectItem itemLabel="Student" itemValue="Student" />
+                                <f:selectItem itemLabel="Lice sa invaliditetom" itemValue="Lice sa invaliditetom" />
+                                <f:selectItem itemLabel="Prenzioner" itemValue="Prenzioner" />
+                            </p:selectOneMenu>
+                            <p:message for="categoryR"/>
+
+                            <p:outputLabel for="emailR" value="Email:"></p:outputLabel>
+                            <p:inputText id="emailR" style="border-radius: 10em 10em 10em 10em;" value="#{logIn.emailR}" required="false"/>
+                            <p:message for="emailR"/>
+
+                        </p:panelGrid>
+                        <br/><br/>
+                        <p:commandButton  update="registrationForm" value="Registruj se" action="#{logIn.registration()}" />
+                    </h:form>
+                </center>
+            </ui:define>
+
+        </ui:composition>
+
+    </body>
+</html>

@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+
+    <body>
+
+        <ui:composition template="./mainTemplate.xhtml">
+
+            <ui:define name="content">
+                <p:tabView dynamic="true" cache="true" effect="fold">
+                    <p:tab title="Korisnik">
+                        <h:form>
+                            <p:sidebar widgetVar="sidebar1" baseZIndex="10000">
+                                <h1 style="font-weight:normal">Left Sidebar</h1>
+                                <p:commandButton value="Pretrazi gradske linije" oncomplete="PF('sidebar1').hide()" style="width: 300px; height:50px; text-align: center"/>
+                                <p:commandButton value="Pretrazi medjugradske linije" oncomplete="PF('sidebar1').hide()" style="width: 300px; height:50px; text-align: center"/>
+                                <p:commandButton value="Kupi mesecnu kartu" oncomplete="PF('sidebar1').hide()" style="width: 300px; height:50px; text-align: center"/>
+                                <p:commandButton value="Nazad" oncomplete="PF('sidebar1').hide()" style="width: 300px; height:50px; text-align: center"/>
+                            </p:sidebar>
+                            <p:commandButton oncomplete="PF('sidebar1').show()" /> <!-- dodati ikonicu ovde -->
+                        </h:form>
+                    </p:tab>
+                </p:tabView>
+            </ui:define>
+
+        </ui:composition>
+
+    </body>
+</html>
